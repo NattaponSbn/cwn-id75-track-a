@@ -148,6 +148,7 @@ bash ai/serve/cluster.sh status
 ```
 บนเครื่องเรา แก้ `.env` ของ compose (ไม่ commit): `AI_MODE=gpu` · `AI_BASE_URL=http://<host>:<port8080>` · `AI_API_KEY=<KEY>` · `VAST_INSTANCE_ID=<ID>` แล้ว `docker compose up -d --build`
 - ส่ง 10 รายการแรกของ `ORDER` ผ่านเว็บ (ขั้น C1) อัด `evidence/gif/gpu-e2e.gif` (≤ 20 วินาที · กว้าง 960 · เห็น `build-stamp` และ `/telemetry` 2 กลุ่ม GPU `up`) · บันทึก `results/deploy/E2E.md` ที่มี `request_id` ที่พบใน `nginx_access.log`
+  - สร้าง E2E.md จากข้อมูลจริง (ห้ามพิมพ์มือ): `E2E_PASSWORD=<รหัสผ่านทดสอบ> python3 app/scripts/make_e2e.py --nginx-log results/serving/nginx_access.log --groups 8101-8104,8201-8204 --out results/deploy/E2E.md` — exit 0 เมื่อทุก request_id พบใน log และเจอ upstream ครบทุกกลุ่ม GPU (ทดสอบสคริปต์: `pytest app/scripts/test_make_e2e.py`)
 
 ## 7. Dashboard + timelapse (ระหว่าง `train` และ `eval`)
 
