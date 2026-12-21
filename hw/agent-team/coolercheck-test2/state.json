@@ -1,0 +1,127 @@
+{
+ "run_id": "coolercheck-test2",
+ "mode": "run",
+ "goal": "resume e2e access/report",
+ "created": "2026-12-21T16:02:40+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "E-access": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "E-access",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/work",
+    "timeout": 1800,
+    "account": "yolo1",
+    "type": "task",
+    "board": true,
+    "prompt": "โปรเจกต์: CoolerCheck (โจทย์ข้อ 10 แทร็ก A) ระยะ D Verification (โหมดจำลอง AI_MODE=mock). cwd = /workspace/plans/coolercheck/work. อ่านได้: docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md (ของเรา; TEST-DATA.md มีตาราง 27 กรณีพร้อมรหัส TC อยู่แล้ว) · โจทย์: /workspace/plans/coolercheck/ref/spec/10_coolercheck.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และ /workspace/plans/coolercheck/ref/spec/README.md (กติกากลาง G1–G12 · หัวข้อ 'ระยะ D' · หัวข้อ data-testid/API ทดสอบ ~บรรทัด 740-830 · เกณฑ์ D1–D5) · เว็บจริง: /workspace/plans/coolercheck/app (web/app/*/page.tsx, web/lib/rules.ts, scripts/smoke_test.py ผ่านครบ V1–V16 แล้ว). เว็บที่รันทดสอบ: http://localhost:8080 (nginx) · บัญชีผ่านรหัส Hw-test-pass (ดู REQUIREMENTS/สเปค) · API ทดสอบ POST /api/test/reset และ /api/test/dispatcher ใช้ header X-Test-Key: hw-test-key.\nห้ามอ่านหรืออ้างอิง docs/BUGS-SECRET.md ทุกกรณี (เป็นงาน bug hunt แบบไม่ดูเฉลย D5). ห้ามแก้ไฟล์นอกที่ระบุ. ภาษาไทยในเอกสาร. ห้ามกุผลการรัน: เอกสารนี้เป็นแผน/สคริปต์ ผลรันจริงจะมาจากการรันภายหลัง.\n\n=== งานย่อย ===\nเขียนเฉพาะไฟล์ test/e2e/test_access.py ไฟล์เดียว. เขียนสคริปต์ pytest-playwright ทดสอบ TC ของ FR-01/02 G8 G12 (เข้าสู่ระบบ บทบาท เขต 403 การแก้ผลพร้อมเหตุผลและประวัติ) อ่านแผนจาก test/TEST-PLAN.md (ฉบับแก้ล้ว) และใช้ fixture ใน test/e2e/conftest.py (อ่านก่อน). ทุก TC ในแผนที่ชี้มาไฟล์นี้ต้องมีฟังก์ชันทดสอบ + @pytest.mark.tc('<รหัส>') ตรงกับแผน 1:1 (ห้ามตกหล่น ห้ามเพิ่มรหัสที่ไม่มีในแผน). ใช้ data-testid ตามสเปคและโค้ดจริงใน web/app (อ่านหน้าจริงก่อนเขียน ห้ามเดา testid). ใช้ expect/auto-wait ไม่ใช้ sleep ยาว. ทดสอบผ่าน UI จริงเป็นหลัก API ทดสอบใช้เฉพาะ reset/dispatcher\nจบด้วยสรุปสั้น: ทำอะไร ตรวจอะไรจริง และสิ่งที่ยังไม่ได้ตรวจ."
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-21T16:02:44+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "ฉันเขียน `test/e2e/test_access.py` เสร็จแล้ว แต่ยังไม่ได้รันกับเว็บจริงเลย ตอน 16:03 ที่ `http://localhost:8080` ไม่มีอะไรตอบ (`docker ps` ว่างและ `/api/health` ต่อไม่ได้) และ python3 ของเครื่องก็ยังไม่ได้ติดตั้ง `playwright` ฉันไม่ได้เปิดระบบเองเพราะอยู่นอกขอบเขตงาน จึงยังไม่มีผล PASS/FAIL ของข้อใดเลย\n\n**ทำอะไร**\n- ไฟล์มี 30 TC ตรงกับแผนทุกรหัส ไม่ขาดและไม่เกิน รันตามลำดับในแผน 1.7 คือ SYS-1 → AUTH → SYS-2/3 → G12-1…13 → G8-*\n- ถ้า TC-SYS-1 ไม่ผ่าน ข้อที่เหลือในไฟล์จะถูกข้ามเป็น BLOCKED\n- data-testid ทุกตัวอ่านจากโค้ดจริงใน `web/app/*/page.tsx` และ `components/ResultsTable.tsx` ไม่ได้เดา\n- รอผลด้วย `expect` และการเช็ก `/api/results` ซ้ำทุก 1 วินาทีจนทุกรายการได้สถานะสุดท้าย ไม่มี sleep ยาว\n- API ทดสอบใช้แค่ reset และ dispatcher ส่วนการเตรียมรายการใช้ `POST /api/submit` ปกติด้วย cookie ของบัญชีนั้น\n- ข้อระดับ API ทำการ์ดหลักฐานในเบราว์เซอร์ให้มี GIF\n- TC-G8-7 สร้างเหตุผลด้วยนิพจน์ Python และเช็กว่ายาว 14 ตัว เหลือ 9 ตัวหลังตัดช่องว่าง ก่อนกรอกตามแผน\n- ประวัติการแก้ผล (G8-2/9/11) และจำนวนแถว `overrides` = 0 ตรวจด้วย psql ผ่าน `docker compose` ถ้าเรียก psql ไม่ได้ ส่วนหน้าเว็บและ API ยังตรวจครบ แล้วข้อนั้นจบเป็น BLOCKED พร้อมเหตุผล\n\n**ตรวจอะไรไปแล้วจริง**\n- ไฟล์คอมไพล์ผ่าน\n- pytest รวบรวมได้ 30 ข้อ (ใช้ playwright ตัวปลอมแทน เพราะเครื่องไม่มี)\n- ดึงรหัส TC ด้วยตัวอ่านใน `conftest.py` เทียบกับแถวที่ชี้มา `test_access.py` ในแผน ได้ครบ 30/30 ไม่มีรหัสซ้ำ\n- นับความยาวเหตุผลภาษาไทยได้ 9, 10, 11 ตัวตรงกับแผน\n\n**ยังไม่ได้ตรวจ**\n- ยังไม่ได้รันกับเว็บจริงเลย การรอผล ตัวเลือกองค์ประกอบ และ GIF จึงยังไม่ได้พิสูจน์\n- คำสั่ง psql (`CC_COMPOSE_FILE`) ยังไม่ได้ทดลองรัน\n- ไม่ได้อ่าน `BUGS-SECRET.md` และไม่ได้อ่านโค้ดส่วน `BUG_MODE`\n\n**ข้อสังเกตจากการอ่านโค้ด (ยังไม่ใช่ผลรัน)**\n- เมื่อ `admin1` เปิด `/results` หน้าเว็บแสดงข้อความ \"403\" แต่ตอบรหัส HTTP 200 ขณะที่หน้าอื่นที่ห้ามเข้าตอบ 403 จริง สคริปต์ยึดสเปคตรงตัวว่าต้องได้รหัส 403 หรือถูกพากลับ `/login` เมื่อรันจริงจึงน่าจะได้ FAIL ที่ TC-G12-10 ส่วน TC-G12-4 และ G8-8 ไม่บังคับเรื่องนี้",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-test2/out/E-access.md",
+   "ended": "2026-12-21T16:08:34+07:00",
+   "duration_s": 349.8,
+   "review": null
+  },
+  "E-report": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "E-report",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/work",
+    "timeout": 1800,
+    "account": "yolo1",
+    "type": "task",
+    "board": true,
+    "prompt": "โปรเจกต์: CoolerCheck (โจทย์ข้อ 10 แทร็ก A) ระยะ D Verification (โหมดจำลอง AI_MODE=mock). cwd = /workspace/plans/coolercheck/work. อ่านได้: docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md (ของเรา; TEST-DATA.md มีตาราง 27 กรณีพร้อมรหัส TC อยู่แล้ว) · โจทย์: /workspace/plans/coolercheck/ref/spec/10_coolercheck.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และ /workspace/plans/coolercheck/ref/spec/README.md (กติกากลาง G1–G12 · หัวข้อ 'ระยะ D' · หัวข้อ data-testid/API ทดสอบ ~บรรทัด 740-830 · เกณฑ์ D1–D5) · เว็บจริง: /workspace/plans/coolercheck/app (web/app/*/page.tsx, web/lib/rules.ts, scripts/smoke_test.py ผ่านครบ V1–V16 แล้ว). เว็บที่รันทดสอบ: http://localhost:8080 (nginx) · บัญชีผ่านรหัส Hw-test-pass (ดู REQUIREMENTS/สเปค) · API ทดสอบ POST /api/test/reset และ /api/test/dispatcher ใช้ header X-Test-Key: hw-test-key.\nห้ามอ่านหรืออ้างอิง docs/BUGS-SECRET.md ทุกกรณี (เป็นงาน bug hunt แบบไม่ดูเฉลย D5). ห้ามแก้ไฟล์นอกที่ระบุ. ภาษาไทยในเอกสาร. ห้ามกุผลการรัน: เอกสารนี้เป็นแผน/สคริปต์ ผลรันจริงจะมาจากการรันภายหลัง.\n\n=== งานย่อย ===\nเขียนเฉพาะไฟล์ test/e2e/test_report.py ไฟล์เดียว. เขียนสคริปต์ pytest-playwright ทดสอบ TC ของ G9 G10 G11 FR-11/12/13 (รายงานรายวัน อัตราปกติ สีแดง CSV /telemetry) อ่านแผนจาก test/TEST-PLAN.md (ฉบับแก้ล้ว) และใช้ fixture ใน test/e2e/conftest.py (อ่านก่อน). ทุก TC ในแผนที่ชี้มาไฟล์นี้ต้องมีฟังก์ชันทดสอบ + @pytest.mark.tc('<รหัส>') ตรงกับแผน 1:1 (ห้ามตกหล่น ห้ามเพิ่มรหัสที่ไม่มีในแผน). ใช้ data-testid ตามสเปคและโค้ดจริงใน web/app (อ่านหน้าจริงก่อนเขียน ห้ามเดา testid). ใช้ expect/auto-wait ไม่ใช้ sleep ยาว. ทดสอบผ่าน UI จริงเป็นหลัก API ทดสอบใช้เฉพาะ reset/dispatcher\nจบด้วยสรุปสั้น: ทำอะไร ตรวจอะไรจริง และสิ่งที่ยังไม่ได้ตรวจ."
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-21T16:02:44+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "เขียน `test/e2e/test_report.py` เสร็จแล้ว แต่เทสต์ฝั่ง UI ยังไม่ได้รันกับเว็บเลย เพราะตอนที่ลอง `http://localhost:8080` ต่อไม่ได้ (connection refused) จึงยังไม่รู้ว่า 21 ข้อที่ใช้หน้าเว็บผ่านหรือไม่\n\n**สิ่งที่ทำ**\n- มี 24 ฟังก์ชัน ฟังก์ชันละหนึ่งรหัส TC ตรงกับแผน 1:1 เรียงตามลำดับรันในแผนหัวข้อ 1.7\n- `TC-G9-12` ติด marker `tz_window` ถ้ารันนอกช่วง 00:10–06:50 เวลาไทยจะบันทึกเป็น BLOCKED\n- ไม่มีข้อเกี่ยวกับ `/telemetry` เพราะแผนให้ `TC-TEL-1` อยู่ใน `test_queue.py`\n- testid ทุกตัวอ่านจากโค้ดหน้าเว็บจริง (`report/page.tsx`, `ResultsTable.tsx`, `submit/page.tsx`) ไม่ได้เดา\n- ผลคาดหวังทุกค่าคัดจากตารางในแผนหัวข้อ 2.5 ไม่ได้เอามาจากโค้ดเว็บ\n- อ่านรายงานจากหน้า `/report` ด้วย reviewer1 ที่ล็อกอินผ่าน UI และแก้ผลผ่านกล่องแก้ผลบน `/results`\n- CSV ตรวจทั้งไฟล์ที่ดาวน์โหลดจากปุ่มและจาก `GET /api/report/csv` และใน `TC-G11-3` เทียบว่าเหมือนกันทุกไบต์\n- การส่งงาน: ชุดเดียวไม่เกิน 30 รูปส่งผ่านหน้า `/submit` ส่วน `TC-G10-1` (137 รูป) และข้อที่แผนเขียนว่า SUBMIT-API ส่งผ่าน `POST /api/submit` ด้วย cookie ของผู้ใช้\n- API ทดสอบใช้แค่ reset และ dispatcher การรอผลใช้การ poll `/api/results` ร่วมกับ `expect` ไม่มี sleep เป็นเกณฑ์ผ่าน ยกเว้นการรอให้พ้นช่วง 23:55–00:05 ตามที่แผนสั่ง\n- ข้อที่ \"ต่อจาก\" ข้อก่อนหน้า ถ้ารันแยกเดี่ยวจะ RESET และสร้างข้อมูลเอง แล้วจดลง note\n- `TC-G9-10` และ `TC-G9-12` ใช้ psql ผ่าน docker compose ถ้าใช้ไม่ได้จะเป็น BLOCKED\n\n**ตรวจจริงแล้ว**\n- `pytest --collect-only` ได้ 24 ข้อ และรหัส TC ตรงกับแผนแบบ 1:1 (เทียบด้วย `diff`)\n- pyflakes ไม่พบปัญหา\n- `TC-QUAL-1` รันจริงแล้ว **ผ่าน** (สูตรได้ 50.0, 11.8, 3.8 และกรณี answer เป็น null ถูกต้อง)\n- `TC-QUAL-2/3` เป็น **BLOCKED** เพราะไม่มีโฟลเดอร์ `app/results/train`\n- ลองรัน QUAL-2/3 กับสำเนาไฟล์ผลเทรนทดลองใน `/tmp` แล้ว โค้ดทำงานได้ไม่ error และล้มตามที่ควรกับข้อมูลทดลอง ผลรอบนี้ใช้แค่เช็กว่าสคริปต์ทำงาน ไม่ใช่ผลทดสอบ\n- ผลรอบตรวจเหล่านี้เขียนไว้ที่ `/tmp/ereport_ev` ไม่ได้ลง `test/evidence`\n\n**ยังไม่ได้ตรวจ**\n- เทสต์ UI ทั้ง 21 ข้อ (RPT, G9, G10, G11) ยังไม่ได้รันเลย: ทั้ง selector, การดาวน์โหลด CSV, การกดปุ่ม \"ดูรายงาน\" และกล่องแก้ผล\n- ส่วน psql ของ `TC-G9-10/12` ยังไม่ได้รัน\n- `TC-QUAL-2` ข้อ (ค) ต้องตั้ง `CC_TESTSET_DIR` ชี้ Test Set 216 ภาพ และ `TC-QUAL-3` ข้อ (จ) ต้องมีไฟล์ `best.pt`/`baseline.pt` จริง",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-test2/out/E-report.md",
+   "ended": "2026-12-21T16:10:45+07:00",
+   "duration_s": 480.9,
+   "review": null
+  }
+ },
+ "accounts": {
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 5.2s",
+   "role": "ลูกทีม",
+   "stopped": true,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-21T16:02:40+07:00",
+    "source": "/usage",
+    "session_pct": 58,
+    "session_resets": "Dec 21, 6:10pm (Asia/Bangkok)",
+    "week_pct": 56,
+    "week_resets": "Dec 21, 5pm (Asia/Bangkok)"
+   },
+   "stop_reason": "โควตา 81% ≥ เกณฑ์ 80%"
+  },
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 8.4s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": null,
+    "note": "ไม่มีข้อมูล (ยังไม่มี rollout ที่ไม่ใช่ ephemeral) ใช้ quota --refresh"
+   }
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [
+  {
+   "account": "yolo1",
+   "reason": "โควตา 81% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-21T16:10:45+07:00",
+   "event": "worker_stop"
+  }
+ ],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "yolo1",
+  "cyolo1"
+ ]
+}

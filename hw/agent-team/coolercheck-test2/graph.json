@@ -1,0 +1,31 @@
+{
+ "goal": "resume e2e access/report",
+ "defaults": {
+  "difficulty": 2,
+  "timeout": 1800
+ },
+ "nodes": [
+  {
+   "id": "E-access",
+   "depends_on": [],
+   "difficulty": 3,
+   "cwd": "/workspace/plans/coolercheck/work",
+   "timeout": 1800,
+   "account": "yolo1",
+   "type": "task",
+   "board": true,
+   "prompt": "โปรเจกต์: CoolerCheck (โจทย์ข้อ 10 แทร็ก A) ระยะ D Verification (โหมดจำลอง AI_MODE=mock). cwd = /workspace/plans/coolercheck/work. อ่านได้: docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md (ของเรา; TEST-DATA.md มีตาราง 27 กรณีพร้อมรหัส TC อยู่แล้ว) · โจทย์: /workspace/plans/coolercheck/ref/spec/10_coolercheck.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และ /workspace/plans/coolercheck/ref/spec/README.md (กติกากลาง G1–G12 · หัวข้อ 'ระยะ D' · หัวข้อ data-testid/API ทดสอบ ~บรรทัด 740-830 · เกณฑ์ D1–D5) · เว็บจริง: /workspace/plans/coolercheck/app (web/app/*/page.tsx, web/lib/rules.ts, scripts/smoke_test.py ผ่านครบ V1–V16 แล้ว). เว็บที่รันทดสอบ: http://localhost:8080 (nginx) · บัญชีผ่านรหัส Hw-test-pass (ดู REQUIREMENTS/สเปค) · API ทดสอบ POST /api/test/reset และ /api/test/dispatcher ใช้ header X-Test-Key: hw-test-key.\nห้ามอ่านหรืออ้างอิง docs/BUGS-SECRET.md ทุกกรณี (เป็นงาน bug hunt แบบไม่ดูเฉลย D5). ห้ามแก้ไฟล์นอกที่ระบุ. ภาษาไทยในเอกสาร. ห้ามกุผลการรัน: เอกสารนี้เป็นแผน/สคริปต์ ผลรันจริงจะมาจากการรันภายหลัง.\n\n=== งานย่อย ===\nเขียนเฉพาะไฟล์ test/e2e/test_access.py ไฟล์เดียว. เขียนสคริปต์ pytest-playwright ทดสอบ TC ของ FR-01/02 G8 G12 (เข้าสู่ระบบ บทบาท เขต 403 การแก้ผลพร้อมเหตุผลและประวัติ) อ่านแผนจาก test/TEST-PLAN.md (ฉบับแก้ล้ว) และใช้ fixture ใน test/e2e/conftest.py (อ่านก่อน). ทุก TC ในแผนที่ชี้มาไฟล์นี้ต้องมีฟังก์ชันทดสอบ + @pytest.mark.tc('<รหัส>') ตรงกับแผน 1:1 (ห้ามตกหล่น ห้ามเพิ่มรหัสที่ไม่มีในแผน). ใช้ data-testid ตามสเปคและโค้ดจริงใน web/app (อ่านหน้าจริงก่อนเขียน ห้ามเดา testid). ใช้ expect/auto-wait ไม่ใช้ sleep ยาว. ทดสอบผ่าน UI จริงเป็นหลัก API ทดสอบใช้เฉพาะ reset/dispatcher\nจบด้วยสรุปสั้น: ทำอะไร ตรวจอะไรจริง และสิ่งที่ยังไม่ได้ตรวจ."
+  },
+  {
+   "id": "E-report",
+   "depends_on": [],
+   "difficulty": 3,
+   "cwd": "/workspace/plans/coolercheck/work",
+   "timeout": 1800,
+   "account": "yolo1",
+   "type": "task",
+   "board": true,
+   "prompt": "โปรเจกต์: CoolerCheck (โจทย์ข้อ 10 แทร็ก A) ระยะ D Verification (โหมดจำลอง AI_MODE=mock). cwd = /workspace/plans/coolercheck/work. อ่านได้: docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md (ของเรา; TEST-DATA.md มีตาราง 27 กรณีพร้อมรหัส TC อยู่แล้ว) · โจทย์: /workspace/plans/coolercheck/ref/spec/10_coolercheck.md (หัวข้อ 9 = Test Case ขั้นต่ำ) และ /workspace/plans/coolercheck/ref/spec/README.md (กติกากลาง G1–G12 · หัวข้อ 'ระยะ D' · หัวข้อ data-testid/API ทดสอบ ~บรรทัด 740-830 · เกณฑ์ D1–D5) · เว็บจริง: /workspace/plans/coolercheck/app (web/app/*/page.tsx, web/lib/rules.ts, scripts/smoke_test.py ผ่านครบ V1–V16 แล้ว). เว็บที่รันทดสอบ: http://localhost:8080 (nginx) · บัญชีผ่านรหัส Hw-test-pass (ดู REQUIREMENTS/สเปค) · API ทดสอบ POST /api/test/reset และ /api/test/dispatcher ใช้ header X-Test-Key: hw-test-key.\nห้ามอ่านหรืออ้างอิง docs/BUGS-SECRET.md ทุกกรณี (เป็นงาน bug hunt แบบไม่ดูเฉลย D5). ห้ามแก้ไฟล์นอกที่ระบุ. ภาษาไทยในเอกสาร. ห้ามกุผลการรัน: เอกสารนี้เป็นแผน/สคริปต์ ผลรันจริงจะมาจากการรันภายหลัง.\n\n=== งานย่อย ===\nเขียนเฉพาะไฟล์ test/e2e/test_report.py ไฟล์เดียว. เขียนสคริปต์ pytest-playwright ทดสอบ TC ของ G9 G10 G11 FR-11/12/13 (รายงานรายวัน อัตราปกติ สีแดง CSV /telemetry) อ่านแผนจาก test/TEST-PLAN.md (ฉบับแก้ล้ว) และใช้ fixture ใน test/e2e/conftest.py (อ่านก่อน). ทุก TC ในแผนที่ชี้มาไฟล์นี้ต้องมีฟังก์ชันทดสอบ + @pytest.mark.tc('<รหัส>') ตรงกับแผน 1:1 (ห้ามตกหล่น ห้ามเพิ่มรหัสที่ไม่มีในแผน). ใช้ data-testid ตามสเปคและโค้ดจริงใน web/app (อ่านหน้าจริงก่อนเขียน ห้ามเดา testid). ใช้ expect/auto-wait ไม่ใช้ sleep ยาว. ทดสอบผ่าน UI จริงเป็นหลัก API ทดสอบใช้เฉพาะ reset/dispatcher\nจบด้วยสรุปสั้น: ทำอะไร ตรวจอะไรจริง และสิ่งที่ยังไม่ได้ตรวจ."
+  }
+ ]
+}
