@@ -37,7 +37,7 @@ git switch main
 ### ซ้อมก่อนเช่า (สำคัญที่สุด)
 ```bash
 cd hw/app
-python3 -m pytest -q ai mock-ai                         # ต้องผ่านทั้งหมด
+python3 -m pytest -q ai mock-ai dashboard scripts          # ต้องผ่านทั้งหมด
 python3 ai/train/train.py --smoke --results /tmp/hwsmoke    # สร้างไฟล์ผลครบ (CPU)
 python3 ai/train/prepare_data.py --synthetic --data /tmp/hwdata --results /tmp/hwsmoke
 bash ai/serve/cluster.sh conftest all                       # nginx -t ของทั้ง 3 conf (ต้องมี nginx)
@@ -151,11 +151,12 @@ bash ai/serve/cluster.sh status
 
 ## 7. Dashboard + timelapse (ระหว่าง `train` และ `eval`)
 
-> ⚠️ **ช่องโหว่ที่ยังไม่ได้แก้ (พบตอนเขียนคู่มือ):** `dashboard/index.html` ดึงข้อมูลจาก `/api/gpu` · `/api/train` · `/api/eval` · `/api/meta` และรูป `/vast.jpg` แต่ใน repo **ยังไม่มีเซิร์ฟเวอร์ที่ตอบ endpoint เหล่านี้** (มีแค่ `index.html` กับ `capture.py`) ต้องเขียน `dashboard/server.py` ก่อน: ดึง `nvidia-smi` / `train-log.csv` / `val-log.csv` / จำนวนบรรทัดของ predictions จากเครื่องเช่าผ่าน SSH · ถ่ายหน้า Instances ของ Vast.ai ด้วย Playwright (เบลอข้อมูลส่วนตัว) เป็น `/vast.jpg` ทุก 30 วินาที · แล้วซ้อมกับโหมดสาธิต `?demo=1` ก่อนเช่า ถ้าไม่ทำ timelapse (K15) จะไม่มีข้อมูลจริงให้ตรวจ ดูรายการ "ที่ต้องทำก่อนเช่า" ท้ายไฟล์
+> เครื่องมือที่ใช้ในหัวข้อนี้มีแล้วและผ่านเทสต์ (`dashboard/server.py` · `scripts/vast_capture.py`) ข้อมูลส่วนตัวบนหน้า Vast.ai ถูกเบลอก่อนจับทุกภาพ ซ้อมทุกอย่างได้โดยไม่ต้องมี GPU: `python3 scripts/vast_capture.py --selftest` (ต้องติดตั้ง Playwright + `playwright install chromium` + ffmpeg) และ `python3 dashboard/server.py --root <โฟลเดอร์จำลอง $HOME> --fake-gpu` (ไฟล์ต้องอยู่ใต้ `<root>/hw/...`) · **หน้า Vast.ai จริงยังไม่เคยลอง** ซ้อมกับบัญชีจริงก่อนเช่า (ถ่าย `snapshot` 1 รอบแล้วเปิดภาพดูด้วยตาว่าอีเมล ยอดเงิน และคีย์ถูกเบลอหมด)
 
 ```bash
-# เครื่องเรา (ก่อนเริ่มเทรน) — หลังมี dashboard/server.py แล้ว
-python3 dashboard/server.py --remote root@<host> --port <sshport> --listen 8765 &    # (ยังไม่มีไฟล์นี้)
+# เครื่องเรา (ก่อนเริ่มเทรน)
+python3 scripts/vast_capture.py snapshot --storage-state ~/secure/vast_state.json --out dashboard/runtime/vast.jpg --interval 30 &
+python3 dashboard/server.py --remote root@<host> --port <sshport> --vast-image dashboard/runtime/vast.jpg --listen 8765 --tag hw-75a-btmz8o --nonce btmz8o4n23gt &
 python3 dashboard/capture.py --phase train --remote root@<host> --port <sshport>     # จับทุก 20 วินาที แล้ว scp ขึ้น ~/evidence/evidence/live/timelapse/frames/
 # ช่วง eval: --phase eval
 ```
@@ -201,11 +202,12 @@ python3 ai/loadgen/summarize.py          # สร้าง summary.json จา�
 
 ---
 
-## ที่ต้องทำก่อนเช่า (ช่องโหว่ที่พบ)
-1. **`dashboard/server.py`** ยังไม่มี (ดูหัวข้อ 7) — จำเป็นสำหรับ timelapse (K15) และฉาก eval
-2. สคริปต์ตรวจตัวเอง `scripts/selfcheck.py` (หัวข้อ 10 อัตโนมัติ: จำนวนบรรทัด · `request_id` ↔ `nginx_access.log` 1:1 · `$upstream_addr` · summary เทียบการคำนวณซ้ำ · sha256 ↔ `model-card.json`) ยังไม่มี
-3. สคริปต์ถ่ายวิดีโอ `vast_backcheck.mp4` และ `/vast.jpg` ด้วย Playwright (เบลอข้อมูลส่วนตัว) ยังไม่มี
-4. ซ้อมจริงบน GPU เครื่องเดียวราคาถูก 10–15 นาที (เช่น 1× RTX 3090) เพื่อทดสอบ `train.py` และ `cluster.sh` ก่อนเช่าชุดจริง — แต่ระวัง: **การเช่าชุดจริงต้องเป็นเครื่องเดียวต่อเนื่อง 1 ครั้ง** (เครื่องซ้อมคือ instance อีกตัวที่ต้องลบทันที และจะมีในบิล/รายการ instance)
+## ที่ต้องทำก่อนเช่า
+1. ซ้อม `python3 scripts/vast_capture.py snapshot` กับบัญชี Vast.ai จริง 1 รอบ แล้วดูภาพว่าเบลอครบ (ซ้อม DOM จริงที่ selftest ทดสอบแทนไม่ได้)
+2. ซ้อม `python3 dashboard/server.py --root <fake> --fake-gpu` + `dashboard/capture.py --once --no-upload` ให้เห็นภาพ 4 ช่อง
+3. ตรวจ `python3 scripts/selfcheck.py --repo . --results hw/results --evidence <clone evidence-live> --release-dir <assets>` หลังกลับจากเครื่องเช่า (ก่อน tag) ต้อง FAIL = 0
+4. ซ้อมจริงบน GPU เครื่องเดียวราคาถูก 10–15 นาที (เช่น 1× RTX 3090) เพื่อทดสอบ `train.py` และ `cluster.sh` — **การเช่าชุดจริงต้องเป็นเครื่องเดียวต่อเนื่อง 1 ครั้ง** เครื่องซ้อมคือ instance อีกตัวที่ต้องลบทันทีและจะอยู่ในบิล
+5. ถามผู้สอนเรื่องค่า `hw_final_commit` ใน `submission.json` (ดูหัวข้อ 9)
 
 ---
 
