@@ -1,0 +1,16 @@
+...............F...sssssssssss.......................s..s............sss [ 56%]
+sss...F.............ss..sss............................                  [100%]
+=================================== FAILURES ===================================
+E   AssertionError: admin1 เปิด /results: เปิดได้ HTTP 200 ที่ http://localhost:3430/results (ต้องถูกพากลับ /login หรือได้รหัส 403)
+    assert 200 == 403
+<repo>/hw/test/e2e/test_access.py:181: AssertionError: admin1 เปิด /results: เปิดได้ HTTP 200 ที่ http://localhost:3430/results (ต้องถูกพากลับ /login หรือได้รหัส 403)
+E   playwright._impl._errors.TimeoutError: Page.wait_for_url: Timeout 15000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+      navigated to "http://localhost:3430/report?date=2026-12-21"
+    ============================================================
+<scratch>/pwenv/lib/python3.15/site-packages/playwright/_impl/utils/tasks.py:131: playwright._impl._errors.TimeoutError: Page.wait_for_url: Timeout 15000ms exceeded.
+=========================== short test summary info ============================
+FAILED test_access.py::test_g12_10_admin_cannot_view_results - AssertionError...
+FAILED test_report.py::test_rpt_2_pick_other_date - playwright._impl._errors....
+2 failed, 101 passed, 24 skipped, 2 deselected in 448.05s (0:07:28)

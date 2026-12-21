@@ -1,0 +1,9 @@
+.......................................................................F [ 56%]
+.....................s...ss............................                  [100%]
+=================================== FAILURES ===================================
+E   AssertionError: แถว mock-ai-1 data-state = down ภายใน 35 วิหลังหยุด (ได้ 'ไม่เห็น down ในเวลา')
+    assert not ["แถว mock-ai-1 data-state = down ภายใน 35 วิหลังหยุด (ได้ 'ไม่เห็น down ในเวลา')"]
+<repo>/hw/test/e2e/test_queue.py:338: AssertionError: แถว mock-ai-1 data-state = down ภายใน 35 วิหลังหยุด (ได้ 'ไม่เห็น down ในเวลา')
+=========================== short test summary info ============================
+FAILED test_queue.py::test_lb_2_failover_when_mock_ai_1_stopped_v16 - Asserti...
+1 failed, 123 passed, 3 skipped, 2 deselected in 504.67s (0:08:24)

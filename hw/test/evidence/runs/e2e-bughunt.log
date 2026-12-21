@@ -1,0 +1,92 @@
+.........................F....FFFFFFF............F............F......... [ 96%]
+..s                                                                      [100%]
+=================================== FAILURES ===================================
+E   AssertionError: status = OK (ได้ 'WARN')
+    assert not ["status = OK (ได้ 'WARN')"]
+<repo>/hw/test/e2e/test_queue.py:374: AssertionError: status = OK (ได้ 'WARN')
+E   AssertionError: Locator expected to have text '200'
+    Actual value: 180 
+    Call log:
+      - Expect "to_have_text" get_by_test_id("telemetry-pending") with timeout 15000ms
+      - waiting for get_by_test_id("telemetry-pending")
+        33 × locator resolved to <strong data-testid="telemetry-pending">180</strong>
+           - unexpected value "180"
+    
+    Aria snapshot:
+    - strong: "180"
+<repo>/hw/test/e2e/test_queue.py:306: AssertionError: Locator expected to have text '200'
+E   AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+    assert 429 == 201
+     +  where 429 = <Resp 429 '{"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}'>.status
+<repo>/hw/test/e2e/test_queue.py:192: AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+E   AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+    assert 429 == 201
+     +  where 429 = <Resp 429 '{"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}'>.status
+<repo>/hw/test/e2e/test_queue.py:192: AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+E   AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+    assert 429 == 201
+     +  where 429 = <Resp 429 '{"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}'>.status
+<repo>/hw/test/e2e/test_queue.py:192: AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+E   AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+    assert 429 == 201
+     +  where 429 = <Resp 429 '{"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}'>.status
+<repo>/hw/test/e2e/test_queue.py:192: AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+E   AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+    assert 429 == 201
+     +  where 429 = <Resp 429 '{"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}'>.status
+<repo>/hw/test/e2e/test_queue.py:192: AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+E   AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+    assert 429 == 201
+     +  where 429 = <Resp 429 '{"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}'>.status
+<repo>/hw/test/e2e/test_queue.py:192: AssertionError: SUBMIT-API staff1 20 รูป (urgent=False) ได้ 429: {"error":"คิวเต็ม กรุณาส่งใหม่ในอีก 60 วินาที","retryAfter":60}
+E   AssertionError: Locator expected to have attribute 'OK'
+    Actual value: WARN 
+    Call log:
+      - Expect "to_have_attribute" locator("[data-testid=\"result-row\"][data-item=\"a8_f6_s6.jpg\"]") with timeout 15000ms
+      - waiting for locator("[data-testid=\"result-row\"][data-item=\"a8_f6_s6.jpg\"]")
+        34 × locator resolved to <tr data-seq="5" data-unit="U1" data-attempts="1" data-status="WARN" data-urgent="false" data-testid="result-row" data-item="a8_f6_s6.jpg" class="border-b align-top" data-original-status="WARN" data-upstream="192.168.166.3:8101" data-request-id="17bc736e4b0dfc931fbcaf3ac97cf802">…</tr>
+           - unexpected value "WARN"
+    
+    Aria snapshot:
+    - row "a8_f6_s6.jpg U1 ไม่ WARN WARN 5 1 192.168.166.3:8101 17bc736e4b0dfc931fbcaf3ac97cf802 8 6 6 20":
+      - cell "a8_f6_s6.jpg"
+      - cell "U1"
+      - cell "ไม่"
+      - cell "WARN"
+      - cell "WARN"
+      - cell "5"
+      - cell "1"
+      - cell "192.168.166.3:8101"
+      - cell "17bc736e4b0dfc931fbcaf3ac97cf802"
+      - cell "8"
+      - cell "6"
+      - cell "6"
+      - cell "20"
+<repo>/hw/test/e2e/test_rules.py:234: AssertionError: Locator expected to have attribute 'OK'
+E   AssertionError: Locator expected to have attribute 'OK'
+    Actual value: INVALID 
+    Call log:
+      - Expect "to_have_attribute" locator("[data-testid=\"result-row\"][data-item=\"a20_f19_s6.jpg\"]") with timeout 15000ms
+      - waiting for locator("[data-testid=\"result-row\"][data-item=\"a20_f19_s6.jpg\"]")
+        34 × locator resolved to <tr data-seq="18" data-unit="U1" data-attempts="1" data-urgent="false" data-status="INVALID" data-testid="result-row" data-item="a20_f19_s6.jpg" class="border-b align-top" data-original-status="INVALID" data-upstream="192.168.166.4:8201" data-request-id="3069aae601d00dee63453c516a5337bc">…</tr>
+           - unexpected value "INVALID"
+    
+    Aria snapshot:
+    - row "a20_f19_s6.jpg U1 ไม่ INVALID INVALID 18 1 192.168.166.4:8201 3069aae601d00dee63453c516a5337bc 20 19 6 45":
+      - cell "a20_f19_s6.jpg"
+      - cell "U1"
+      - cell "ไม่"
+      - cell "INVALID"
+      - cell "INVALID"
+      - cell "18"
+      - cell "1"
+      - cell "192.168.166.4:8201"
+      - cell "3069aae601d00dee63453c516a5337bc"
+      - cell "20"
+      - cell "19"
+      - cell "6"
+      - cell "45"
+<repo>/hw/test/e2e/test_rules.py:234: AssertionError: Locator expected to have attribute 'OK'
+=========================== short test summary info ============================
+SKIPPED [1] test_rules.py:352: ต้องรันด้วย env BUG_MODE=0 (ตรงกับเว็บที่เปิดอยู่) · ตอนนี้ BUG_MODE='1'
+10 failed, 64 passed, 1 skipped in 269.43s (0:04:29)

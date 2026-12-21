@@ -1,0 +1,91 @@
+CH-1 batch-0 -> HTTP 422 {"error":"จำนวนไฟล์ต้องอยู่ระหว่าง 1–30","code":"G1"}
+CH-1 batch-1 -> HTTP 201 {"batchId":"172e8b84-0031-43b1-a346-0fb67541bbce","count":1,"urgent":false}
+CH-1 batch-29 -> HTTP 201 {"batchId":"57abd2b8-2dd8-4f30-84df-1e67171f06df","count":29,"urgent":false}
+CH-1 batch-30 -> HTTP 201 {"batchId":"bbb3e3cc-7dc4-4e06-9a29-9703dd7767e3","count":30,"urgent":false}
+CH-1 batch-31 -> HTTP 422 {"error":"จำนวนไฟล์ต้องอยู่ระหว่าง 1–30","code":"G1"}
+CH-1 ext.JPG -> HTTP 201 {"batchId":"51886291-d5b0-409e-a567-d6e89e77e2aa","count":1,"urgent":f
+CH-1 ext.jpeg -> HTTP 201 {"batchId":"494926d9-7244-43e1-812f-f51589b80c92","count":1,"urgent":f
+CH-1 ext.PNG -> HTTP 201 {"batchId":"41f36193-1406-4e86-8709-30c0b34e2baf","count":1,"urgent":f
+CH-1 ext.gif -> HTTP 422 {"error":"ไฟล์ a8_f8_s8_x.gif ต้องเป็น .jpg .jpeg หรือ .png","code":"G
+CH-1 ext.webp -> HTTP 422 {"error":"ไฟล์ a8_f8_s8_x.webp ต้องเป็น .jpg .jpeg หรือ .png","code":"
+CH-1 ext.pdf -> HTTP 422 {"error":"ไฟล์ a8_f8_s8_x.pdf ต้องเป็น .jpg .jpeg หรือ .png","code":"G
+CH-1 ext.jpg.gif -> HTTP 422 {"error":"ไฟล์ a8_f8_s8_x.jpg.gif ต้องเป็น .jpg .jpeg หรือ .png","code
+CH-1 ext.txt -> HTTP 422 {"error":"ไฟล์ a8_f8_s8_x.txt ต้องเป็น .jpg .jpeg หรือ .png","code":"G
+CH-1 filename-ภาพตู้แช่.jpg -> HTTP 201
+CH-1 filename-a8 f8 s8 space.jpg -> HTTP 201
+CH-1 filename-a8_f8_s8_'quote.jpg -> HTTP 201
+CH-1 atomic -> HTTP 422 · rows=0
+CH-1 urgent-5 -> HTTP 201 {"batchId":"0a2e6091-d7b3-44cf-8ba6-702a2c9f6d64","count":5,
+CH-1 urgent-6 -> HTTP 422 {"error":"ชุดด่วนมีได้ไม่เกิน 5 รูป","code":"G3"}
+CH-1 submit-no-login -> HTTP 401
+CH-2 mock-a999_f999_s999.jpg -> INVALID
+CH-2 mock-a0_f0_s0_x.jpg -> INVALID
+CH-2 mock-a8_f8_s8_.jpg -> OK
+CH-2 mock-cooler.jpg -> OK
+CH-2 mock-a8_f8.jpg -> OK
+CH-2 mock-a08_f8_s8.jpg -> OK
+CH-2 mock-a8_f8_s8.JPG -> OK
+CH-2 mock-A8_F8_S8.jpg -> OK
+CH-2 mock-a1000_f1_s1.jpg -> OK
+CH-2 mock-a3_f3_s3.jpg -> ALERT
+CH-3 row-keys -> id,filename,unit,urgent,status,originalStatus,seq,attempts,upstream,requestId,cola,fanta,sprite
+CH-3 order-4to1 -> u01 u02 u03 u04 n01 u05 u06 u07 u08 n02 u09 u10
+CH-3 pending-after-10x20 -> 200 rows
+CH-3 cap-201 -> HTTP 429 retry-after=60 rows=200
+CH-3 cap-208 -> HTTP 429 retry-after=60
+CH-3 cap-209 -> HTTP 429 retry-after=120
+CH-3 urgent-at-cap -> HTTP 201
+CH-4 retry-poison -> {"a12_f12_s0_fail2_p4.jpg": ["ALERT", 3], "a8_f8_s8_poison_p3.jpg": ["ERROR", 3], "a3_f3_s3_p2.jpg": ["ALERT", 1], "a8_f8_s8_p1.jpg": ["OK", 1]}
+CH-4 override-ERROR-item -> HTTP 409 {"error":"รายการสถานะ ERROR แก้ผลไม่ได้"}
+CH-4 attempts-stable-after-wait -> [3, 3, 1, 1]
+CH-4 health -> HTTP 200 {"status":"ok"}
+CH-5 reason-9 ตัว -> HTTP 422 {"error":"เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร"}
+CH-5 reason-10 ตัว -> HTTP 200 {"ok":true,"itemId":"6c3579cd-51e5-42f5-8581-545c2e87e864","
+CH-5 reason-ไทย 9 -> HTTP 422 {"error":"เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร"}
+CH-5 reason-ไทย 10 -> HTTP 200 {"ok":true,"itemId":"6cb6c724-1656-4e95-8f09-fd42085e91da","
+CH-5 reason-ช่องว่าง+9 -> HTTP 422 {"error":"เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร"}
+CH-5 reason-emoji ×10 -> HTTP 200 {"ok":true,"itemId":"d2ec612d-2ecc-4195-9149-635695d01f1f","
+CH-5 reason-ว่าง -> HTTP 422 {"error":"เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร"}
+CH-5 override-by-staff1 -> HTTP 403
+CH-5 override-by-staff2 -> HTTP 403
+CH-5 override-by-admin1 -> HTTP 403
+CH-5 override-no-login -> HTTP 401
+CH-5 override-bad-status -> HTTP 422
+CH-5 override-unknown-id -> HTTP 400 {"error":"itemId ไม่ถูกต้อง"}
+CH-5 two-overrides -> {"id": "b9dc950c-0bd5-4d37-88f3-999e21a0dd02", "filename": "a7_f6_s6.jpg", "unit": "U1", "urgent": false, "status": "ALERT", "originalStatus": "WARN",
+CH-5 staff2-sees-U1 -> 0 rows · raw={"rows":[]}
+CH-5 staff2-reads-U1-item-by-API -> HTTP 200
+CH-5 admin-submit -> HTTP 403
+CH-5 staff1-GET/telemetry -> HTTP 403
+CH-5 staff1-GET/report -> HTTP 403
+CH-5 staff1-GET/submit -> HTTP 200
+CH-5 staff1-GET/results -> HTTP 200
+CH-5 admin1-GET/telemetry -> HTTP 200
+CH-5 admin1-GET/report -> HTTP 403
+CH-5 admin1-GET/submit -> HTTP 403
+CH-5 admin1-GET/results -> HTTP 403
+CH-5 reviewer1-GET/telemetry -> HTTP 403
+CH-5 reviewer1-GET/report -> HTTP 200
+CH-5 reviewer1-GET/submit -> HTTP 403
+CH-5 reviewer1-GET/results -> HTTP 200
+CH-5 anon-GET/results -> HTTP 307 → /login?next=%2Fresults
+CH-5 anon-GET/report -> HTTP 307 → /login?next=%2Freport
+CH-5 anon-GET/telemetry -> HTTP 307 → /login?next=%2Ftelemetry
+CH-5 anon-GET/submit -> HTTP 307 → /login?next=%2Fsubmit
+CH-5 wrong-pass -> HTTP 401
+CH-5 unknown-user -> HTTP 401
+CH-5 cookie-flags -> cc_session=pprNAoouvYBc2uEz8TolNhUNXEemd9SjvnR18fvXI-k; Path=/; Expires=Tue, 22 Dec 2026 01:32:56 GMT; Max-Age=43200; HttpOnly; SameSite=lax
+CH-6 csv-default -> date,unit,total,ok,warn,alert,invalid,error,ok_rate | 2026-12-21,U1,3,0,0,3,0,0,0.0 | 2026-12-21,U2,0,0,0,0,0,0,NA |  · content-type=text/csv; charset
+CH-6 csv-date=2026-12-20 -> HTTP 200 'date,unit,total,ok,warn,alert,invalid,error,ok_rate\n2026-12-'
+CH-6 csv-date=2026-02-30 -> HTTP 400 '{"error":"วันที่ไม่ถูกต้อง"}'
+CH-6 csv-date=abc -> HTTP 400 '{"error":"วันที่ไม่ถูกต้อง"}'
+CH-6 csv-date= -> HTTP 400 '{"error":"วันที่ไม่ถูกต้อง"}'
+CH-6 csv-date=2099-01-01 -> HTTP 200 'date,unit,total,ok,warn,alert,invalid,error,ok_rate\n2099-01-'
+CH-6 csv-by-staff -> HTTP 403
+CH-6 csv-anon -> HTTP 401
+CH-7 health -> HTTP 200 {"status":"ok"}
+CH-7 telemetry-ui -> [{"u": "192.168.166.3:8101", "s": "up", "c": "15"}, {"u": "192.168.166.4:8201", "s": "up", "c": "15"}] pending=0 stamp=hw-75a-btmz8o · mock · dev · 20
+CH-5 admin-ui-results -> url=http://localhost:3430/results text='ส่งงาน ผล รายงาน สถานะระบบ\n403 · ไม่มีสิทธิ์\n\nบัญชีนี้ไม่มีสิทธิ์เปิดหน้านี้\n\nhw'
+CH-1 double-click-send -> 3 rows จากไฟล์ 3 ไฟล์ · url=http://localhost:3430/results
+CH-1 send-no-file -> จำนวนไฟล์ต้องอยู่ระหว่าง 1–30
+DONE 90 probes
