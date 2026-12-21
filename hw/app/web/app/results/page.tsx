@@ -5,7 +5,6 @@ import { redirect } from 'next/navigation';
 import { pool } from '@/lib/db';
 import { getSessionUser } from '@/lib/auth';
 import NavBar from '@/components/NavBar';
-import BuildStamp from '@/components/BuildStamp';
 import ResultsTable from '@/components/ResultsTable';
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +21,6 @@ export default async function ResultsPage() {
           <h1 className="text-xl font-bold">403 · ไม่มีสิทธิ์</h1>
           <p>บัญชีนี้ไม่มีสิทธิ์เปิดหน้านี้</p>
         </main>
-        <BuildStamp />
       </>
     );
   }
@@ -62,7 +60,6 @@ export default async function ResultsPage() {
         <h1 className="mb-3 text-xl font-bold">ผลการตรวจ</h1>
         <ResultsTable initialRows={rows} canOverride={user.role === 'reviewer'} />
       </main>
-      <BuildStamp />
     </>
   );
 }

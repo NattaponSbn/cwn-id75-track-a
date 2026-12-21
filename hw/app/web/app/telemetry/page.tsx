@@ -1,6 +1,6 @@
 import { lookup } from 'node:dns/promises';
 import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
+import { forbidden, redirect } from 'next/navigation';
 import { getSessionUser } from '@/lib/auth';
 import { pool } from '@/lib/db';
 
@@ -31,9 +31,7 @@ export default async function TelemetryPage() {
   const user = await getSessionUser(await cookies());
   if (!user) redirect('/login');
 
-  if (user.role !== 'admin') {
-    return <main className="mx-auto max-w-4xl p-6"><h1 className="text-xl font-bold">403 · ไม่มีสิทธิ์</h1></main>;
-  }
+  if (user.role !== 'admin') forbidden();
 
   const db = pool();
   const [pendingResult, attemptsResult, known] = await Promise.all([

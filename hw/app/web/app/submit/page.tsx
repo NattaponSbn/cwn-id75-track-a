@@ -2,7 +2,7 @@
 // enhanced by a small inline script so this stays a single file. No client-side size/count
 // validation on purpose: the API (G1/G2/G6) decides and the message is shown in submit-error.
 import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
+import { forbidden, redirect } from 'next/navigation';
 import { getSessionUser } from '@/lib/auth';
 import { canSubmit } from '@/lib/access';
 import NavBar from '@/components/NavBar';
@@ -47,17 +47,7 @@ export default async function SubmitPage() {
   const user = await getSessionUser(await cookies());
   if (!user) redirect('/login');
 
-  if (!canSubmit(user)) {
-    return (
-      <>
-        <NavBar user={user} />
-        <div className="mx-auto max-w-7xl p-6">
-          <h1 className="text-xl font-bold">403 · ไม่มีสิทธิ์</h1>
-          <p>บัญชีนี้ไม่มีสิทธิ์ส่งงาน</p>
-        </div>
-      </>
-    );
-  }
+  if (!canSubmit(user)) forbidden();
 
   return (
     <>

@@ -24,6 +24,8 @@ services:
       PORT: "3430"
       HOSTNAME: 0.0.0.0
       TZ: Asia/Bangkok
+      # ค่าจาก shell/.env ทับ env_file ได้: BUG_MODE=1 docker compose up -d web
+      BUG_MODE: "${BUG_MODE:-0}"
     depends_on:
       db:
         condition: service_healthy

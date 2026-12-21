@@ -1,6 +1,6 @@
 // /report — reviewer-only daily report, calculated from current item statuses.
 import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
+import { forbidden, redirect } from 'next/navigation';
 import NavBar from '@/components/NavBar';
 import { getSessionUser } from '@/lib/auth';
 import { canReport } from '@/lib/access';
@@ -15,17 +15,7 @@ export default async function ReportPage({ searchParams }: { searchParams: Searc
   const user = await getSessionUser(await cookies());
   if (!user) redirect('/login');
 
-  if (!canReport(user)) {
-    return (
-      <>
-        <NavBar user={user} />
-        <section className="mx-auto max-w-7xl p-6" role="main">
-          <h1 className="text-xl font-bold">403 · ไม่มีสิทธิ์</h1>
-          <p>บัญชีนี้ไม่มีสิทธิ์เปิดรายงาน</p>
-        </section>
-      </>
-    );
-  }
+  if (!canReport(user)) forbidden();
 
   const params = await searchParams;
   const requested = typeof params.date === 'string' ? params.date : undefined;

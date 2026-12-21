@@ -15,11 +15,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   await withTx(async (client) => {
-    await client.query(
-      'TRUNCATE TABLE overrides, attempts, item_blobs, items, batches RESTART IDENTITY CASCADE',
-    );
+    // Lock order must match the dispatcher (dispatch_state row first, then items) or the two deadlock.
     await client.query(
       'UPDATE dispatch_state SET paused = false, seq_counter = 0, urgent_streak = 0 WHERE id = 1',
+    );
+    await client.query(
+      'TRUNCATE TABLE overrides, attempts, item_blobs, items, batches RESTART IDENTITY CASCADE',
     );
   });
 
