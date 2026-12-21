@@ -1,0 +1,8 @@
+# GPU training, dataset access, plotting, and checks for the AI training tools.
+ultralytics>=8.3,<9
+torch
+roboflow
+matplotlib
+pytest
+pyyaml>=6
+pillow>=10
