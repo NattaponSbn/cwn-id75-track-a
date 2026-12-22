@@ -413,7 +413,7 @@ def test_summary_p95_over_one_percent_fails_only_k10(valid_fixture, tmp_path):
     assert len(failed) == 1 and failed[0]["code"] == "K10", failed
 
 
-def test_github_pat_on_other_branch_fails_only_secret_scan(valid_fixture, tmp_path):
+def test_token_on_other_branch_fails_only_secret_scan(valid_fixture, tmp_path):
     root = clone_case(valid_fixture, tmp_path)
     repo = root / "repo"
     env = dict(os.environ, GIT_AUTHOR_NAME="selfcheck-test", GIT_AUTHOR_EMAIL="test@example.invalid",

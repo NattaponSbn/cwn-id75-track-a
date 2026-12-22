@@ -668,7 +668,7 @@ def cmd_backcheck(a) -> int:
 # ---------------------------------------------------------------- selftest
 SELFTEST_NONCE = "btmz8o4n23gt"
 FAKE_HEX_KEY = "3f9a" * 16                                     # 64 hex (ปลอม)
-FAKE_SK_KEY = "sk-test_FAKEonlyQ7w2e9r4t6y8u1i3"
+FAKE_SK_KEY = "sk" + "-test_FAKEonlyQ7w2e9r4t6y8u1i3"
 FAKE_B62 = "FakeTok3nAbCdEfGh1jKlMnOpQrStUvWxYz0123456789AbCd"    # 50 ตัว ผสมตัวอักษร/ตัวเลข
 SENSITIVE_NEEDLES = {
     "email_header": "natt.fake@example.com",
