@@ -63,6 +63,20 @@ svg {
   max-width: 100%;
 }
 
+/* logo sizes: NavBar/login use utility class names that this plain-CSS build does not generate */
+img.h-10 {
+  height: 2.5rem;
+  width: 2.5rem;
+  border-radius: 0.5rem;
+  object-fit: contain;
+}
+
+img.h-16 {
+  height: 4rem;
+  width: 4rem;
+  border-radius: 1rem;
+}
+
 h1,
 h2,
 h3,
