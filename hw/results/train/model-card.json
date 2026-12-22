@@ -1,0 +1,21 @@
+{
+  "tag": "hw-75a-btmz8o",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 505.1,
+  "best_epoch": 20,
+  "baseline_epoch": 3,
+  "epochs": 20,
+  "image_size": 960,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "e1830a7edeb601c13f9d625692c2728374060bfa6506471d3fa0444a28f38393",
+      "bytes": 19189395
+    },
+    {
+      "name": "baseline.pt",
+      "sha256": "fbed0e16da3c01d78cf477ed989866a831fbf1ee0d5851ba88aba7ef7303151d",
+      "bytes": 94873814
+    }
+  ]
+}

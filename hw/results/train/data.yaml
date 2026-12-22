@@ -1,0 +1,6 @@
+# written by ai/train/prepare_data.py · hw-75a-btmz8o · test split deliberately absent
+path: /root/hw/data
+train: train/images
+val: valid/images
+nc: 3
+names: ["coca-cola", "fanta", "sprite"]
