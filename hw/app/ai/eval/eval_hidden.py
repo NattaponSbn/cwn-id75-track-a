@@ -15,6 +15,7 @@ import argparse
 import asyncio
 import csv
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -107,9 +108,11 @@ async def run(args) -> int:
     done = bad = 0
     timeout = aiohttp.ClientTimeout(total=TIMEOUT_S)
     conn = aiohttp.TCPConnector(limit=CONCURRENCY)
+    key = os.environ.get("AI_API_KEY") or os.environ.get("API_KEY") or ""  # bearer key for NGINX; env only, never in files
+    headers = {"Authorization": f"Bearer {key}"} if key else {}
     t0 = time.time()
     with open(out, "w", encoding="utf-8") as fh:
-        async with aiohttp.ClientSession(timeout=timeout, connector=conn) as session:
+        async with aiohttp.ClientSession(timeout=timeout, connector=conn, headers=headers) as session:
             async def work(item_id):
                 nonlocal done, bad
                 async with sem:

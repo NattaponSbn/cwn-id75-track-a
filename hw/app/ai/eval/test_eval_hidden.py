@@ -65,10 +65,12 @@ def test_run_writes_one_flushed_record_per_id_in_order(tmp_path: Path, monkeypat
         async def __aexit__(self, *exc):
             return False
 
+    session_kwargs = []
+    monkeypatch.setenv("AI_API_KEY", "test-key-not-real")
     fake_aiohttp = types.SimpleNamespace(
         ClientTimeout=lambda **kwargs: kwargs,
         TCPConnector=lambda **kwargs: kwargs,
-        ClientSession=lambda **kwargs: AsyncContext(),
+        ClientSession=lambda **kwargs: (session_kwargs.append(kwargs), AsyncContext())[1],
     )
     monkeypatch.setitem(sys.modules, "aiohttp", fake_aiohttp)
 
@@ -98,4 +100,5 @@ def test_run_writes_one_flushed_record_per_id_in_order(tmp_path: Path, monkeypat
     assert all(row["answer"] == answer_from_boxes(row["raw"]["boxes"],
                                                     row["raw"]["conf_threshold"])
                for row in records)
-
+    # regression: NGINX answers 401 unless the bearer key is sent
+    assert session_kwargs and session_kwargs[0]["headers"] == {"Authorization": "Bearer test-key-not-real"}
